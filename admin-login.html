@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Administrator | RYS Camera Rental</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/admin-login.css" />
+</head>
+
+<body class="admin-login-body">
+    <main class="login-wrap">
+        <a class="brand login-brand" href="index.html">
+            <span class="brand-mark">
+                RYS
+                <span class="wave">⌁</span>
+            </span>
+            <span class="brand-name">CAMERA RENTAL</span>
+        </a>
+
+        <div class="login-card">
+            <div class="login-icon">✦</div>
+            <div class="section-kicker">STAFF ACCESS</div>
+            <h1>Administrator login</h1>
+            <p>Sign in to manage equipment, booking requests, and rental operations.</p>
+
+            <form id="adminLoginForm">
+                <label>
+                    Username or email
+                    <input name="username" type="text" autocomplete="username" required
+                        placeholder="Administrator email" />
+                </label>
+
+                <label>
+                    Password
+                    <div class="password-field">
+                        <input id="adminPassword" name="password" type="password" autocomplete="current-password"
+                            required placeholder="Enter password" />
+                        <button id="showPassword" type="button">Show</button>
+                    </div>
+                </label>
+
+                <p id="loginError" class="login-error" role="alert"></p>
+
+                <button class="button button-primary button-full" type="submit">
+                    SIGN IN ⟶
+                </button>
+            </form>
+
+            <p class="login-disclaimer">
+                Prototype only. This demo login is not suitable for real customer data or production use.
+            </p>
+        </div>
+
+        <a class="login-back" href="index.html">← Return to public website</a>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

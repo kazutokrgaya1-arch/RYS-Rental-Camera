@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Dashboard | RYS Camera Rental</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+</head>
+
+<body class="admin-body">
+    <div id="adminApp" class="admin-app">
+        <aside class="admin-sidebar">
+            <a class="brand admin-brand" href="admin.html" aria-label="Close sidebar">
+                <span class="brand-mark">
+                    RYS
+                    <span class="wave">⌁</span>
+                </span>
+                <span class="brand-name">CAMERA RENTAL</span>
+            </a>
+
+            <div class="admin-sidebar-label">WORKSPACE</div>
+
+            <nav id="adminNav">
+                <button class="active" data-view="dashboard">▦ <span>Dashboard</span></button>
+                <button data-view="equipment">▣ <span>Equipment Management</span></button>
+                <button data-view="availability">◷ <span>Availability</span></button>
+                <button data-view="bookings">▤ <span>Booking Management</span></button>
+                <button data-view="customers">♙ <span>Customer Records</span></button>
+                <button data-view="rentals">↔ <span>Rentals &amp; Returns</span></button>
+                <button data-view="conditions">✓ <span>Condition Records</span></button>
+            </nav>
+
+            <button id="adminSignOut" class="signout-button">↪ <span>Sign Out</span></button>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <button id="sidebarToggle" class="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="true">
+                    <span class="hamburger" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+
+                <div class="topbar-brand">
+                    <span class="topbar-eyebrow">RYS CAMERA RENTAL</span>
+                </div>
+
+                <div class="admin-user">
+                    <img class="admin-avatar" src="assets/images/admin.jpg" alt="Administrator profile picture" />
+                    <span>
+                        <b>Administrator</b>
+                        <small>Owner</small>
+                    </span>
+                </div>
+            </header>
+
+            <div id="adminContent" class="admin-content"></div>
+        </main>
+    </div>
+
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <div id="adminModal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <button id="closeModal" class="modal-close" aria-label="Close dialog">×</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
