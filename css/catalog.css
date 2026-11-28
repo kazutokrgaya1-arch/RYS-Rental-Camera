@@ -224,6 +224,10 @@
   margin-left: 3px;
 }
 
+.card-bottom > .button {
+  flex-shrink: 0;
+}
+
 /* Empty state */
 .empty-state {
   text-align: center;
@@ -399,4 +403,17 @@
 
 .footer-bottom a {
   color: white;
+}
+.catalog-hero button[type="submit"] {
+  display: block;
+  margin: 16px auto 0;
+  font-weight: 700;
+}
+
+.catalog-hero .button-full {
+  width: 100%;
+}
+.catalog-hero .button-primary { 
+  width: 220px; 
+  font-family: DM Sans, sans-serif;
 }

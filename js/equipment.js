@@ -1,16 +1,22 @@
 (function () {
+    // Provides shared application data and formatting helpers.
     const R = window.RYS;
 
     if (!R) return;
 
+    // References the equipment catalog container, when present.
     const grid = document.getElementById("equipmentGrid");
+    // References the equipment details container, when present.
     const details = document.getElementById("equipmentDetails");
 
+    // Builds the catalog card markup for a single equipment item.
     function renderCard(e) {
+        // Determines whether the equipment cannot currently be booked.
         const busy =
-            ["Rented", "Unavailable", "Under Maintenance"].includes(e.status) ||
+            ["Rented", "Reserved", "Unavailable", "Under Maintenance"].includes(e.status) ||
             e.active === false;
 
+        // Determines whether the card should display the available state.
         const available = !busy;
 
         return `
@@ -54,33 +60,43 @@
     `;
     }
 
+    // Filters, sorts, and renders the equipment catalog.
     function renderCatalog() {
         if (!grid) return;
 
+        // Loads the latest equipment data.
         const d = R.getData();
 
+        // Reads and normalizes the current catalog search text.
         const q = (document.getElementById("searchEquipment")?.value || "").trim().toLowerCase();
+        // Reads the selected category filter.
         const cat = document.getElementById("categoryFilter")?.value || "all";
+        // Reads the selected availability filter.
         const av = document.getElementById("availabilityFilter")?.value || "all";
+        // Reads the selected catalog sort order.
         const sort = document.getElementById("sortEquipment")?.value || "featured";
 
+        // Keeps active equipment that matches all selected filters.
         let list = d.equipment.filter(e => {
             if (e.active === false) return false;
 
+            // Checks whether the search text matches the equipment details.
             const matchesQuery =
                 [e.name, e.brand, e.model, e.category, e.description]
                     .join(" ")
                     .toLowerCase()
                     .includes(q);
 
+            // Checks whether the equipment matches the selected category.
             const matchesCategory = cat === "all" || e.category === cat;
 
+            // Checks whether the equipment matches the selected availability.
             const matchesAvailability =
                 av === "all" ||
                 (av === "available" &&
-                    !["Rented", "Unavailable", "Under Maintenance"].includes(e.status)) ||
+                    !["Rented", "Reserved", "Unavailable", "Under Maintenance"].includes(e.status)) ||
                 (av === "unavailable" &&
-                    ["Rented", "Unavailable", "Under Maintenance"].includes(e.status));
+                    ["Rented", "Reserved", "Unavailable", "Under Maintenance"].includes(e.status));
 
             return matchesQuery && matchesCategory && matchesAvailability;
         });
@@ -94,16 +110,20 @@
 
         grid.innerHTML = list.map(renderCard).join("");
 
+        // References the empty-catalog notice.
         const empty = document.getElementById("catalogEmpty");
         if (empty) {
             empty.classList.toggle("hidden", list.length > 0);
         }
     }
 
+    // Renders equipment details and sets up the date availability check.
     function renderDetails() {
         if (!details) return;
 
+        // Loads the latest equipment data.
         const d = R.getData();
+        // Finds the equipment requested by the page URL.
         const e = d.equipment.find(item => item.id === R.params("id"));
 
         if (!e) {
@@ -125,6 +145,16 @@
           onerror="this.onerror=null; this.src='assets/images/GoPro-Hero.jpg';"
         />
         <span class="category-pill">${R.esc(e.category || "Equipment")}</span>
+        <button type="button" id="detailAddCart" class="details-image-cart"
+          aria-label="Add ${R.esc(e.name)} to cart"
+          ${["Rented", "Reserved", "Unavailable", "Under Maintenance"].includes(e.status) || e.active === false ? "disabled" : ""}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" />
+            <circle cx="10" cy="20" r="1.5" />
+            <circle cx="18" cy="20" r="1.5" />
+          </svg>
+          <span>Add to Cart</span>
+        </button>
       </div>
 
       <div class="details-copy">
@@ -144,6 +174,11 @@
             <strong>${R.money(e.deposit || 0)}</strong>
             <small>refundable deposit</small>
           </div>
+        </div>
+
+        <div class="detail-information">
+          <div><span>Category</span><b>${R.esc(e.category || "Equipment")}</b></div>
+          <div><span>Available quantity</span><b>${Math.max(0, Number(e.quantity) || 1)} unit(s)</b></div>
         </div>
 
         <h3>Specifications</h3>
@@ -195,20 +230,35 @@
       </div>
     `;
 
+        // References the rental start date input.
         const s = document.getElementById("detailStart");
+        // References the rental end date input.
         const en = document.getElementById("detailEnd");
+        // References the date availability message.
         const msg = document.getElementById("detailAvailability");
+        // References the displayed rental estimate.
         const tot = document.getElementById("detailTotal");
+        // References the booking link.
         const btn = document.getElementById("bookNow");
+        const addCart = document.getElementById("detailAddCart");
+
+        addCart?.addEventListener("click", () => {
+            if (R.addToCart(e.id, 1)) {
+                window.location.assign("cart.html?added=1");
+            }
+        });
 
         if (!s || !en || !msg || !tot || !btn) return;
 
+        // Uses today's date as the earliest selectable rental date.
         const today = new Date().toISOString().slice(0, 10);
 
         s.min = today;
         en.min = today;
 
+        // Updates date availability, the estimated total, and the booking link.
         function check() {
+            // Calculates the rental duration from the selected dates.
             const n = R.daysBetween(s.value, en.value);
 
             if (!s.value || !en.value) {
@@ -227,7 +277,8 @@
                 return;
             }
 
-            const ok = R.available(e, s.value, en.value);
+            // Checks whether this equipment is available during the selected dates.
+            const ok = R.quantityAvailable(e, 1, s.value, en.value);
 
             msg.textContent = ok
                 ? "These dates look available. Your request will still need approval."
@@ -241,6 +292,7 @@
                 `&start=${s.value}&end=${en.value}`;
         }
 
+        // Updates the end-date minimum and availability when the start date changes.
         s.addEventListener("change", () => {
             en.min = s.value || today;
             check();
@@ -255,12 +307,14 @@
         "availabilityFilter",
         "sortEquipment"
     ].forEach(id => {
+        // Re-renders the catalog whenever a filter changes.
         document.getElementById(id)?.addEventListener(
             id === "searchEquipment" ? "input" : "change",
             renderCatalog
         );
     });
 
+    // Resets all catalog filters when the clear button is clicked.
     document.getElementById("clearFilters")?.addEventListener("click", () => {
         [
             "searchEquipment",
@@ -268,6 +322,7 @@
             "availabilityFilter",
             "sortEquipment"
         ].forEach((id, i) => {
+            // References the filter control currently being reset.
             const el = document.getElementById(id);
             if (el) {
                 el.value = ["", "all", "all", "featured"][i];
@@ -277,6 +332,7 @@
         renderCatalog();
     });
 
+    // Refreshes visible equipment views whenever shared data changes.
     window.addEventListener("rys:datachange", () => {
         renderCatalog();
         renderDetails();

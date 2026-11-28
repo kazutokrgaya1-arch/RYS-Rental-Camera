@@ -1,0 +1,21 @@
+CREATE TABLE public.equipment (
+  id text PRIMARY KEY,
+  name text NOT NULL,
+  brand text,
+  model text,
+  category text DEFAULT 'Action Cameras',
+  description text,
+  serial text,
+  specs text,
+  accessories text[] DEFAULT '{}',
+  condition text DEFAULT 'Good',
+  pre_existing_damage text DEFAULT '',
+  price numeric(10,2) NOT NULL DEFAULT 0,
+  deposit numeric(10,2) NOT NULL DEFAULT 0,
+  status text DEFAULT 'Available',
+  image text,
+  video_url text DEFAULT '',
+  featured boolean DEFAULT true,
+  active boolean DEFAULT true,
+  created_at timestamptz DEFAULT now()
+);

@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <!-- Sets page metadata, title, and styles for the admin login screen. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Administrator | RYS Camera Rental</title>
@@ -10,7 +11,9 @@
 </head>
 
 <body class="admin-login-body">
+    <!-- Contains the admin login card and navigation back to the public site. -->
     <main class="login-wrap">
+        <!-- Links the RYS brand back to the public home page. -->
         <a class="brand login-brand" href="index.html">
             <span class="brand-mark">
                 RYS
@@ -19,12 +22,14 @@
             <span class="brand-name">CAMERA RENTAL</span>
         </a>
 
+        <!-- Presents the staff sign-in form and prototype disclaimer. -->
         <div class="login-card">
             <div class="login-icon">✦</div>
-            <div class="section-kicker">STAFF ACCESS</div>
+            <div class="section-kicker">OWNER</div>
             <h1>Administrator login</h1>
             <p>Sign in to manage equipment, booking requests, and rental operations.</p>
 
+            <!-- Collects administrator credentials and displays login feedback. -->
             <form id="adminLoginForm">
                 <label>
                     Username or email
@@ -53,9 +58,13 @@
             </p>
         </div>
 
-        <a class="login-back" href="index.html">← Return to public website</a>
+        <!-- Provides a return link for visitors who do not need admin access. 
+        <a class="login-back" href="index.html">← Return to public website</a> -->
     </main>
 
+    <!-- Loads shared application utilities and admin authentication behavior. -->
+     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
     <script src="js/main.js"></script>
     <script src="js/auth.js"></script>
 </body>

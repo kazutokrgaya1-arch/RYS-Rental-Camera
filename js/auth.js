@@ -1,56 +1,75 @@
 (function () {
+    "use strict";
+
     const R = window.RYS;
-
-    const DEMO_USER = "admin@ryscamerarental.com";
-    const DEMO_PASS = "ryscamerarental2026!";
-
+    const sb = R?.sb || window.sb;
     const form = document.getElementById("adminLoginForm");
 
     if (!form) return;
 
     const show = document.getElementById("showPassword");
     const pw = document.getElementById("adminPassword");
+    const error = document.getElementById("loginError");
+
+    // Redirect immediately if already authenticated with Supabase.
+    if (sb) {
+        sb.auth.getSession().then(({ data }) => {
+            if (data?.session) {
+                location.replace("admin.html");
+            }
+        });
+    }
 
     // Show or hide the admin password.
-    show.addEventListener("click", () => {
+    show?.addEventListener("click", () => {
         pw.type = pw.type === "password" ? "text" : "password";
-
         show.textContent = pw.type === "password" ? "Show" : "Hide";
     });
 
-    // Handle admin login.
-    form.addEventListener("submit", e => {
+    // Handle admin login with Supabase Auth.
+    form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        error.textContent = "";
 
-        const f = new FormData(form);
-
-        const user = String(f.get("username"))
-            .trim()
-            .toLowerCase();
-
-        const pass = String(f.get("password"));
-
-        const error = document.getElementById("loginError");
-
-        // Validate the admin credentials.
-        if (user !== DEMO_USER || pass !== DEMO_PASS) {
-            error.textContent = "The username or password is incorrect.";
+        if (!sb) {
+            error.textContent = "Supabase connection is not initialized.";
             return;
         }
 
-        // Create an admin session.
+        const f = new FormData(form);
+        const email = String(f.get("username") || "").trim().toLowerCase();
+        const password = String(f.get("password") || "");
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "SIGNING IN...";
+        }
+
+        const { data, error: authError } = await sb.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (authError || !data?.session) {
+            error.textContent = authError?.message || "The username or password is incorrect.";
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = "SIGN IN ⟶";
+            }
+            return;
+        }
+
+        // Keep session marker for compatibility and log activity to Supabase.
         sessionStorage.setItem(
             "rysAdminSession",
             JSON.stringify({
-                user,
+                user: email,
                 createdAt: Date.now()
             })
         );
 
-        // Record the login activity.
-        R.logActivity("Administrator signed in");
-
-        // Redirect to the admin dashboard.
+        R?.logActivity(`Administrator (${email}) signed in`);
         location.href = "admin.html";
     });
 })();

@@ -1,16 +1,15 @@
 /* css/booking.css */
 
 .form-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(270px, 0.8fr);
-  gap: 24px;
-  align-items: start;
+  display: block;
 }
 
 .form-main {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  max-width: 860px;
+  margin: 0 auto;
 }
 
 .form-card,
@@ -51,6 +50,88 @@
   font-size: 12px;
   color: var(--muted);
   margin: 0;
+}
+
+.booking-equipment-list {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 14px;
+  margin-bottom: 16px;
+  background: #f7fbfc;
+}
+
+.booking-items-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.booking-items-heading h3 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+}
+
+.booking-items-heading p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.booking-item {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.booking-item img {
+  width: 74px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.booking-item > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-item span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.booking-item strong {
+  font-size: 13px;
+}
+
+.booking-item-values {
+  text-align: right;
+}
+
+.booking-item-values b {
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .booking-item {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+
+  .booking-item img {
+    width: 58px;
+    height: 50px;
+  }
+
+  .booking-item-values {
+    grid-column: 2;
+    text-align: left;
+  }
 }
 
 .form-card label {
@@ -168,17 +249,28 @@
 
 .check-label {
   display: flex !important;
-  flex-direction: row !important;
-  align-items: flex-start;
-  gap: 10px !important;
+  flex-direction: row-reverse !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 !important;
+  width: 100%;
+  min-height: 48px;
   font-size: 12px !important;
   font-weight: 400 !important;
-  margin-top: 18px !important;
-  margin-bottom: 0 !important;
+  line-height: 1.5;
+  margin: 18px 0 0 !important;
+}
+
+.check-label span {
+  flex: 0 1 50%;
 }
 
 .check-label input {
-  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 0 0 0 16px;
+  padding: 0;
 }
 
 .aside-card {
@@ -319,4 +411,14 @@
   .confirmation-summary {
     grid-template-columns: 1fr;
   }
+}
+
+.form-card button[type="submit"] {
+  display: block;
+  margin: 16px auto 0;
+  font-weight: 700;
+}
+
+.form-card .button-full {
+  width: 100%;
 }

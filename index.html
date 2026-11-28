@@ -11,6 +11,7 @@
 </head>
 
 <body>
+    <!-- Provides site branding and navigation to key pages and sections. -->
     <header class="site-header">
         <a class="brand" href="index.html" aria-label="RYS Camera Rental home">
             <span class="brand-mark">
@@ -31,7 +32,9 @@
         </nav>
     </header>
 
+    <!-- Contains the home page introduction, service overview, and calls to action. -->
     <main>
+        <!-- Introduces the rental service and links to the equipment catalog. -->
         <section class="hero" id="home">
             <div class="hero-shade"></div>
             <div class="hero-line hero-line-left"></div>
@@ -61,6 +64,7 @@
             <div class="hero-tag">GEAR UP · GET OUT · LIVE MORE</div>
         </section>
 
+        <!-- Describes the rental service and its focus on adventure memories. -->
         <section class="section intro-section" id="about">
             <div class="section-kicker">MADE FOR THE MOMENTS THAT MATTER</div>
 
@@ -84,6 +88,7 @@
             </div>
         </section>
 
+        <!-- Explains the four steps from browsing equipment to booking approval. -->
         <section class="steps-section">
             <div class="section section-inner">
                 <div class="section-kicker">YOUR ADVENTURE, MADE EASY</div>
@@ -121,6 +126,7 @@
             </div>
         </section>
 
+        <!-- Encourages visitors to browse equipment and plan their next rental. -->
         <section class="cta-section">
             <div>
                 <div class="section-kicker">THE OUTDOORS ARE CALLING</div>
@@ -137,6 +143,7 @@
         </section>
     </main>
 
+    <!-- Provides contact details, operating hours, social links, and page navigation. -->
     <footer id="contact" class="site-footer">
         <a class="brand footer-brand" href="#home">
             <span class="brand-mark">
@@ -163,8 +170,9 @@
 
             <div>
                 <b>FOLLOW THE ADVENTURE</b>
+                <span>Facebook</span>
                 <a href="https://www.facebook.com/profile.php?id=61564699723501" target="_blank"
-                    rel="noopener noreferrer">Facebook</a>
+                    rel="noopener noreferrer">RYS - Camera Rental</a>
             </div>
 
             <div class="footer-bottom">
@@ -173,8 +181,12 @@
             </div>
     </footer>
 
+    <!-- Displays temporary status and action messages. -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+    <!-- Loads shared site utilities and navigation behavior. -->
+     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
     <script src="js/main.js"></script>
 </body>
 

@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <!-- Sets page metadata, description, title, and catalog styles. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description"
@@ -12,6 +13,7 @@
 </head>
 
 <body>
+    <!-- Provides site branding and navigation to the catalog and related pages. -->
     <header class="site-header catalog-header">
         <a class="brand" href="index.html" aria-label="RYS Camera Rental home">
             <span class="brand-mark">
@@ -27,12 +29,12 @@
             <a href="index.html#home">home</a>
             <a href="equipment.html" aria-current="page">equipment</a>
             <a href="track-booking.html">track booking</a>
-            <a href="index.html#about">about</a>
-            <a href="index.html#contact">contact</a>
         </nav>
     </header>
 
+    <!-- Contains the catalog introduction, search tools, and equipment results. -->
     <main class="catalog-page">
+        <!-- Introduces the rental collection and links to the catalog section. -->
         <section class="catalog-hero">
             <div class="section-kicker">FIND YOUR ADVENTURE GEAR</div>
             <h1>
@@ -49,6 +51,7 @@
             </a>
         </section>
 
+        <!-- Provides equipment search, filters, sorting, and result containers. -->
         <section class="section equipment-section" id="catalog">
             <div class="section-heading">
                 <div>
@@ -100,6 +103,7 @@
         </section>
     </main>
 
+    <!-- Provides contact details, operating hours, social link, and footer navigation. -->
     <footer id="contact" class="site-footer">
         <a class="brand footer-brand" href="index.html">
             <span class="brand-mark">
@@ -136,8 +140,12 @@
             </div>
     </footer>
 
+    <!-- Displays temporary user feedback messages. -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+    <!-- Loads shared utilities before equipment catalog behavior. -->
+     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
     <script src="js/main.js"></script>
     <script src="js/equipment.js"></script>
 </body>
