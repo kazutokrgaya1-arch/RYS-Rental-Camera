@@ -81,9 +81,9 @@
 
                 <p>
                     ${R.esc(
-                        descriptions[b.status] ||
-                        "Please contact RYS Camera Rental if you have questions."
-                    )}
+            descriptions[b.status] ||
+            "Please contact RYS Camera Rental if you have questions."
+        )}
                 </p>
 
                 <div class="tracking-data">
@@ -132,26 +132,26 @@
                     <b>What happens next?</b>
                     <p>
                         ${b.status === "Pending"
-                            ? "Wait for the administrator to review your details, ID status, and equipment availability."
-                            : b.status === "Approved"
-                                ? "Follow the rental team’s instructions for collection and payment arrangements."
-                                : b.status === "Ongoing"
-                                    ? "Return the equipment and included accessories by the expected return date."
-                                    : b.status === "Completed"
-                                        ? "Thank you for renting with RYS Camera Rental!"
-                                        : b.status === "Rejected"
-                                            ? "Contact the rental team if you need clarification."
-                                            : "This booking is no longer active."
-                        }
+                ? "Wait for the administrator to review your details, ID status, and equipment availability."
+                : b.status === "Approved"
+                    ? "Follow the rental team’s instructions for collection and payment arrangements."
+                    : b.status === "Ongoing"
+                        ? "Return the equipment and included accessories by the expected return date."
+                        : b.status === "Completed"
+                            ? "Thank you for renting with RYS Camera Rental!"
+                            : b.status === "Rejected"
+                                ? "Contact the rental team if you need clarification."
+                                : "This booking is no longer active."
+            }
                     </p>
                 </div>
 
                 ${canCancel
-                    ? `<button type="button" id="cancelBooking" class="button button-light">
+                ? `<button type="button" id="cancelBooking" class="button button-light">
                            Cancel pending request
                        </button>`
-                    : ""
-                }
+                : ""
+            }
             </article>
         `;
 
